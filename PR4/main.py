@@ -4,6 +4,7 @@ n = 1
 m = 1
 
 def function_a():
+    '''Вычислить сумму элементов каждого столбца и строки'''
     str_sum = np.sum(arr, axis=1)
     column_sum = np.sum(arr, axis=0)
     for i in range(n):
@@ -13,26 +14,30 @@ def function_a():
 
 
 def function_b():
+    '''Найти среднее арифметическое каждого из столбцов'''
     column_sum = np.sum(arr, axis=0)
     print(column_sum/m)
 
 
-def function_c():
-   sorted_arr = np.sort(arr, axis=0)
-   return sorted_arr
-
-
+def functon_c():
+    '''Упорядочить по возрастанию элементы каждого столбца'''
+    sorted_arr = np.sort(arr, axis=0)
+    return sorted_arr
 def function_d():
+    '''Найти номер строки, для которой среднеарифметическое значение ее элементов имеет максимальное значение'''
     str_sum = np.sum(arr, axis=1)
     str_number = np.argmax(str_sum/n) + 1
     print(str_number)
 
 
 def function_e():
+    '''Найти минимальный элемент среди максимальных элементов строк двумерного массива целых чисел.
+        Определить номер строки и столбца такого элемента'''
     str_max = np.max(arr, axis=1)
     target_value = np.min(str_max)
     str_index, column_inex = np.where(arr == target_value)
     print('Позиция элемента:',str_index, column_inex)
+
 
 arr = np.empty((n, m))
 while True:
