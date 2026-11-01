@@ -8,9 +8,9 @@ def function_a():
     str_sum = np.sum(arr, axis=1)
     column_sum = np.sum(arr, axis=0)
     for i in range(n):
-        print(f'Суммы элементов {i+1} строки:', str_sum[i])
+        print(f'Сумма элементов {i+1} строки:', str_sum[i])
     for j in range(m):
-        print(f'Суммы элементов {j+1} столбца:', column_sum[j])
+        print(f'Сумма элементов {j+1} столбца:', column_sum[j])
 
 
 def function_b():
@@ -36,7 +36,7 @@ def function_e():
     str_max = np.max(arr, axis=1)
     target_value = np.min(str_max)
     str_index, column_inex = np.where(arr == target_value)
-    print('Позиция элемента:',str_index, column_inex)
+    print('Позиция элемента:',str_index[0], column_inex[0])
 
 
 arr = np.empty((n, m))
