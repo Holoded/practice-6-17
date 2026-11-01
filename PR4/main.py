@@ -18,7 +18,7 @@ def function_b():
 
 
 def function_c():
-   sorted_arr = np.sum(arr, axis=0)
+   sorted_arr = np.sort(arr, axis=0)
    return sorted_arr
 
 
@@ -26,6 +26,14 @@ def function_d():
     str_sum = np.sum(arr, axis=1)
     str_number = np.argmax(str_sum/n) + 1
     print(str_number)
+
+
+def function_e():
+    str_max = np.max(arr, axis=1)
+    target_value = np.min(str_max)
+    str_index, column_inex = np.where(arr == target_value)
+    print('Позиция элемента:',str_index, column_inex)
+
 arr = np.empty((n, m))
 while True:
     action = input('Действие:\n'
@@ -74,6 +82,8 @@ while True:
             arr = function_c()
         if func == 'd':
             function_d()
+        if func == 'e':
+            function_e()
 
     if action == '5':
         break
