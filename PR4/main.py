@@ -17,6 +17,9 @@ def function_b():
     print(column_sum/m)
 
 
+def function_c():
+   sorted_arr = np.sum(arr, axis=0)
+   return sorted_arr
 arr = np.empty((n, m))
 while True:
     action = input('Действие:\n'
@@ -61,6 +64,7 @@ while True:
             function_a()
         if func == 'b':
             function_b()
-
+        if func == 'c':
+            arr = function_c()
     if action == '5':
         break
