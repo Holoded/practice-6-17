@@ -19,7 +19,7 @@ def function_b():
     print(column_sum/m)
 
 
-def functon_c():
+def function_c():
     '''Упорядочить по возрастанию элементы каждого столбца'''
     sorted_arr = np.sort(arr, axis=0)
     return sorted_arr
