@@ -12,6 +12,11 @@ def function_a():
         print(f'Суммы элементов {j+1} столбца:', column_sum[j])
 
 
+def function_b():
+    column_sum = np.sum(arr, axis=0)
+    print(column_sum/m)
+
+
 arr = np.empty((n, m))
 while True:
     action = input('Действие:\n'
@@ -54,7 +59,8 @@ while True:
                      'e)Найти минимальный элемент среди максимальных элементов строк двумерного массива целых чисел. Определить номер строки и столбца такого элемента\n')
         if func == 'a':
             function_a()
-
+        if func == 'b':
+            function_b()
 
     if action == '5':
         break
