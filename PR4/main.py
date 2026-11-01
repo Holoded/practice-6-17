@@ -20,6 +20,12 @@ def function_b():
 def function_c():
    sorted_arr = np.sum(arr, axis=0)
    return sorted_arr
+
+
+def function_d():
+    str_sum = np.sum(arr, axis=1)
+    str_number = np.argmax(str_sum/n) + 1
+    print(str_number)
 arr = np.empty((n, m))
 while True:
     action = input('Действие:\n'
@@ -66,5 +72,8 @@ while True:
             function_b()
         if func == 'c':
             arr = function_c()
+        if func == 'd':
+            function_d()
+
     if action == '5':
         break
