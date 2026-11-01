@@ -1,6 +1,17 @@
 import numpy as np
+
 n = 1
 m = 1
+
+def function_a():
+    str_sum = np.sum(arr, axis=1)
+    column_sum = np.sum(arr, axis=0)
+    for i in range(n):
+        print(f'Суммы элементов {i+1} строки:', str_sum[i])
+    for j in range(m):
+        print(f'Суммы элементов {j+1} столбца:', column_sum[j])
+
+
 arr = np.empty((n, m))
 while True:
     action = input('Действие:\n'
@@ -11,13 +22,14 @@ while True:
                    '5.Выход\n')
     if action == '1':
         n, m = map(int, input('Введите размер массива:').split())
+
     if action == '2':
         choose = input('Действие:\n'
                        '1.Заполнить вручную\n'
                        '2.Заполнить случайными данными\n'
                        '3.Назад\n')
         if choose == '1':
-
+            arr = np.empty((n, m), dtype=int)
             for i in range(n):
                 for j in range(m):
                     print(f'Введите элемент {i} {j}')
@@ -34,6 +46,15 @@ while True:
     if action == '3':
         print(arr)
     if action == '4':
-        continue
+        func = input('Функция:\n'
+                     'a)Вычислить сумму элементов каждого столбца и строки\n'
+                     'b)Найти среднее арифметическое каждого из столбцов\n'
+                     'c)Упорядочить по возрастанию элементы каждого столбца\n'
+                     'd)Найти номер строки, для которой среднеарифметическое значение ее элементов имеет максимальное значение\n'
+                     'e)Найти минимальный элемент среди максимальных элементов строк двумерного массива целых чисел. Определить номер строки и столбца такого элемента\n')
+        if func == 'a':
+            function_a()
+
+
     if action == '5':
         break
